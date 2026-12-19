@@ -1,5 +1,7 @@
 # Man-driver-iso
 
+> **📢 2026-12-19 规划清单已入项目仓**：四仓总规划在 `驱动核心库\docs\驱动库-开发规划清单.md`；启动必需/Pure 宿主边界在 `docs\`；旧 Desktop 根路径、`workspace/design/driver` 镜像已失效。完整迁移表见 `Man语言开发\AGENTS.md` 顶部公告。
+
 Man 语言的**ISO/Pure 系统驱动库**：ISO/Pure 系统驱动（含 Pure 专用：PCI/ACPI/IOMMU/APIC/MSI/block/network/input/framebuffer/系统 DMA/IRQ/电源等）。
 
 - 四个驱动库（2026-12-19 用户决定直接拆）：
@@ -13,6 +15,6 @@ Man 语言的**ISO/Pure 系统驱动库**：ISO/Pure 系统驱动（含 Pure 专
 - Gate-L **未过**：当前只有 README/AGENTS 与边界，**不写实现**；实现随 Gate-L 驱动原语、GL-08/PlatformSpec、driver 模式与目标/BSP 支持推进。
 - 启动必需驱动清单：`docs/boot-required-drivers-spec.md`（B0/B1 范围/顺序/边界/验收；未实现）。
 - Pure 宿主对接边界：`docs/pure-driver-host-boundary.md`（驱动实现归 iso；Pure 宿主/DriverOps/集成；未实现）。
-- 详细规划：`C:\Users\20823\Desktop\驱动库-开发规划清单.md`（四仓包结构/接口/测试/阶段验收；镜像 `workspace/design/driver/`）。
-- 设计依据：`C:\Users\20823\Desktop\Man编辑器设计文档\26-项目中心与五种开发模式.md`（26.4.4/26.8.2/26.8.8）、22 章 ED-49/ED-51、`Pure系统设计文档`（驱动宿主/系统边界）、`Man语言设计文档`（驱动原语/PlatformSpec）。
+- 详细规划：`C:\Users\20823\Desktop\驱动核心库\docs\驱动库-开发规划清单.md`（四仓包结构/接口/测试/阶段验收；已入驱动核心库 docs；旧 workspace 镜像已取消）。
+- 设计依据：`C:\Users\20823\Desktop\Man编辑器开发\设计文档\26-项目中心与五种开发模式.md`（26.4.4/26.8.2/26.8.8）、22 章 ED-49/ED-51、`Pure系统开发\设计文档`（驱动宿主/系统边界）、`Man语言开发\设计文档`（驱动原语/PlatformSpec）。
 - 本机：GitHub `H-ATK/Man-driver-iso`，SSH 别名 `gh-man-driver-iso`，本地 `C:\Users\20823\Desktop\iso驱动库`；开工读 `AGENTS.md`。

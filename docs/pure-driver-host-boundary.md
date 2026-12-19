@@ -2,7 +2,7 @@
 
 > 仓库：`Man-driver-iso`（本地 `iso驱动库`）；相关：`Pure系统开发`（驱动宿主/DriverOps/系统集成）
 > 状态：**设计草案，未实现、未冻结 ABI**；2026-12-19。Gate-L 未过，按 D72 不写代码。
-> 依据：`Pure系统设计文档/02-驱动模型与ABI.md`、`03-构建、镜像与调试链.md`、`系统设计路径.md`、`驱动核心库/docs/driver-core-contract.md`、`docs/boot-required-drivers-spec.md`、`C:\Users\20823\Desktop\驱动库-开发规划清单.md`、ED-51、D57/D58。
+> 依据：`Pure系统开发\设计文档/02-驱动模型与ABI.md`、`03-构建、镜像与调试链.md`、`系统设计路径.md`、`驱动核心库/docs/driver-core-contract.md`、`docs/boot-required-drivers-spec.md`、`C:\Users\20823\Desktop\驱动核心库\docs\驱动库-开发规划清单.md`、ED-51、D57/D58。
 > 本文件只定 **谁负责什么、通过什么边界协作**；不定义 DriverOps 字段/布局（以 Pure 02/后续 ABI 为源）、不写实现；**Pure 专用驱动已经在 iso 驱动库，Pure 仓库不再拥有驱动实现**。
 
 ## 1. 一句话边界
@@ -60,7 +60,7 @@
 
 ## 4. DriverOps / 版本 / ABI 边界
 
-- **ABI 源**：`Pure系统设计文档/02-驱动模型与ABI.md` 是 DriverOps/host 的规范来源；本文件不重定义字段/调用约定/结构布局；
+- **ABI 源**：`Pure系统开发\设计文档/02-驱动模型与ABI.md` 是 DriverOps/host 的规范来源；本文件不重定义字段/调用约定/结构布局；
 - **版本**：DriverOps/宿主接口版本化；驱动包声明兼容范围；宿主校验；不匹配显式拒绝（不静默/不猜测）；
 - **稳定度**：D1/D2 草案，不冻结 ABI；Gate-L/GL-08/Pure 驱动宿主稳定前不承诺第三方二进制兼容；破坏性变更走版本/迁移；
 - **不泄漏**：内核内部结构/容器/调度器/进程模型/Pure 私有符号不可作为驱动接口；驱动不因能“链接进镜像”就依赖私有符号；
