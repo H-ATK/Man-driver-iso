@@ -1,5 +1,7 @@
 # AGENTS.md — Man-driver-iso（ISO 驱动库 AI）
 
+> **实现顺序（2026-12-19 审查）**：四驱动库实现全部 **post-Gate-E**；Gate-E 前只文档/契约；B0 启动必需驱动是 Pure S0/M1 交付（Gate-S 入口后、GS-M3 前；**不是 Gate-S 入口前置**）；common/embedded 与 Pure 并行；B0 不要求 common P0 全量；运行时 P1 在宿主后；详见 `驱动核心库\docs\驱动库-开发规划清单.md` 与 iso `boot-required-drivers-spec.md`。
+
 > **📢 2026-12-19 规划清单已入项目仓**：四仓总规划在 `驱动核心库\docs\驱动库-开发规划清单.md`；启动必需/Pure 宿主边界在 `docs\`；旧 Desktop 根路径、`workspace/design/driver` 镜像已失效。完整迁移表见 `Man语言开发\AGENTS.md` 顶部公告。
 
 > 你在这个目录里只写 **Man-driver-iso 源码**：`C:\Users\20823\Desktop\iso驱动库`（GitHub `H-ATK/Man-driver-iso`，SSH 别名 `gh-man-driver-iso`）。

@@ -1,7 +1,7 @@
 # Pure 驱动宿主与 ISO 驱动库对接边界（草案）
 
 > 仓库：`Man-driver-iso`（本地 `iso驱动库`）；相关：`Pure系统开发`（驱动宿主/DriverOps/系统集成）
-> 状态：**设计草案，未实现、未冻结 ABI**；2026-12-19。Gate-L 未过，按 D72 不写代码。
+> 状态：**设计草案，未实现、未冻结 ABI**；2026-12-19。Gate-L/Gate-E 未过，按 D72 **不写代码**；**实现全部 post-Gate-E**。
 > 依据：`Pure系统开发\设计文档/02-驱动模型与ABI.md`、`03-构建、镜像与调试链.md`、`系统设计路径.md`、`驱动核心库/docs/driver-core-contract.md`、`docs/boot-required-drivers-spec.md`、`C:\Users\20823\Desktop\驱动核心库\docs\驱动库-开发规划清单.md`、ED-51、D57/D58。
 > 本文件只定 **谁负责什么、通过什么边界协作**；不定义 DriverOps 字段/布局（以 Pure 02/后续 ABI 为源）、不写实现；**Pure 专用驱动已经在 iso 驱动库，Pure 仓库不再拥有驱动实现**。
 
@@ -91,13 +91,13 @@
 
 | 阶段 | 交付 | 依赖 |
 |---|---|---|
-| **H-0 边界/契约**（现在） | 本文件 + boot 清单 + DriverOps 引用 + 测试计划 | 仅文档；Gate-L 未过不写实现 |
-| **H-1 启动必需驱动（B0）** | early console/timer/中断控制器 + QEMU 证据 | Gate-L/GL-08/driver 模式；BSP/镜像构建；Pure 启动链配合 |
-| **H-2 Pure 宿主接口/DriverOps 对接** | 驱动包适配/加载/绑定/交接/失败隔离 | Pure Gate-S/P1；Pure 02/宿主实现；DriverOps 版本 |
-| **H-3 运行时驱动（P1）** | IOMMU/block/input/framebuffer/network 等 + 宿主集成 | Pure P1；iso 驱动包；测试 |
+| **H-0 边界/契约**（现在） | 本文件 + boot 清单 + DriverOps 引用 + 测试计划 | 仅文档；**Gate-L/Gate-E 未过不写实现** |
+| **H-1 启动必需驱动（B0）** | early console/timer/中断控制器 + QEMU 证据 | **Gate-E 后**；**Pure S0/M1 交付**（Gate-S 入口后、GS-M3 前）；GL-08/driver 模式；BSP/镜像构建；**不是 Gate-S 入口前置** |
+| **H-2 Pure 宿主接口/DriverOps 对接** | 驱动包适配/加载/绑定/交接/失败隔离 | **Gate-S/GS-M3**（B0 后）；Pure 02/宿主实现；DriverOps 版本 |
+| **H-3 运行时驱动（P1）** | IOMMU/block/input/framebuffer/network 等 + 宿主集成 | **宿主/DriverOps 后**；Pure P1；iso 驱动包；测试 |
 | **H-4 P2** | USB/audio/RTC | 后置/按需 |
 
-**验收**：边界/职责清晰；驱动实现只在 iso；Pure 只宿主/集成；boot-required 内置/链接无循环依赖；DriverOps 版本化/拒绝不匹配；启动/宿主/端到端证据齐全；无越界/复制/私有符号；未过门不宣称。
+**验收**：边界/职责清晰；驱动实现只在 iso；Pure 只宿主/集成；boot-required 内置/链接无循环依赖；DriverOps 版本化/拒绝不匹配；启动/宿主/端到端证据齐全；无越界/复制/私有符号；未过门不宣称。**Gate-E 前不写实现；B0 属 S0/M1（不是 Gate-S 入口前置）；H-2 在 B0 后（GS-M3）；H-3 在宿主后。**
 
 ## 8. 开放问题
 
