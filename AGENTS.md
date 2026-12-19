@@ -1,0 +1,36 @@
+# AGENTS.md — Man-driver-iso（ISO 驱动库 AI）
+
+> 你在这个目录里只写 **Man-driver-iso 源码**：`C:\Users\20823\Desktop\iso驱动库`（GitHub `H-ATK/Man-driver-iso`，SSH 别名 `gh-man-driver-iso`）。
+> 设计依据：`C:\Users\20823\Desktop\Man编辑器设计文档\26-项目中心与五种开发模式.md`（26.4.4/26.8.2/26.8.8）、22 章 ED-49/ED-51、`Pure系统设计文档`；先读本仓库 `README.md`。
+> **范围（2026-12-19 用户决定：驱动库直接拆四个）**：`Man-driver-core`（核心/HAL）、`Man-driver-common`（便携外设）、`Man-driver-iso`（ISO/Pure 系统驱动，含 Pure 专用）、`Man-driver-embedded`（嵌入式专用）。四仓独立 semver、不复制源码、不互相混放。
+
+## 本仓职责
+
+- **本仓 scope**：ISO/Pure 系统驱动（含 Pure 专用：PCI/ACPI/IOMMU/APIC/MSI/block/network/input/framebuffer/系统 DMA/IRQ/电源等）；
+- **kind**：`driver`；**supported_modes**：["iso"]；**只由 driver 模式开发/构建/测试**；
+- **归属/消费**：按 26.8.8；`Man-driver-core` 被其余三仓依赖；`common` 被 ISO/嵌入式消费；`iso` 由 Pure/ISO 消费；`embedded` 由嵌入式消费；**Pure 系统专用驱动进 `Man-driver-iso`，Pure 仓库不再拥有驱动实现**（只保留驱动宿主/DriverOps/系统集成与镜像打包）；BSP 留在 ISO/嵌入式/板级项目。
+
+## 硬规则
+
+1. **无 UI**：不依赖 `Man-ui-application`/`Man-ui-pure-system`/`Man-ui-embedded`；不写 UI；应用不直接连驱动/MMIO。
+2. **模式边界**：`supported_modes` 只能为本仓声明范围（子集）；`kind=driver-core`/`driver` 不得出现在库模式；应用/ISO/嵌入式只能按声明消费；不把本仓加入 UI/应用/其他模式依赖。
+3. **BSP 不进库**：启动/时钟/pinmux/内存/Flash/板级初始化/固件接口留在 ISO/嵌入式/板级项目；驱动库只做设备驱动/抽象；C/asm 只在 BSP/启动/底层最小边界。
+4. **安全原语**：用 `Volatile`/`Mmio`/`Cap`/`unsafe` 审计/IRQ/DMA 所有权；不隐式分配/阻塞/线程；未经声明的 Pure 接口不得进 common/embedded；`iso` 可用声明过的 Pure 系统接口。
+5. **不复制**：四驱动库之间只通过版本化包/接口依赖；不复制 `Pure系统开发`/`Man-driver-*`/UI 源码；Pure 仓库不再写驱动实现；BSP 不进驱动库。
+6. **阶段（D72）**：Gate-L 未过、GL-08/PlatformSpec 未完成；只允许文档/契约/骨架，不写实现；driver 模式/目标/BSP 就绪后再推进；不宣称可用/发布。
+7. **测试/收尾**：mock/QEMU/开发板夹具；按模式矩阵与 unsafe/Cap 审计；超时/看门狗；轮末只清自己启动的驱动测试进程/孤儿，不按名全局杀。
+8. **Git/环境**：只 `git add` 自己文件、提交/推送 `main`；不 force push/不重新 init/不改 remote；非项目文件放 `C:\Users\20823\Desktop\Man本地文件\`；不提交产物/缓存/密钥/临时文件。
+
+## 开工前
+
+```powershell
+Get-Location   # C:\Users\20823\Desktop\iso驱动库
+```
+
+- 读 `README.md`、26 章 26.4.4/26.8.2/26.8.8、ED-49/ED-51；确认 driver 模式/目标/PlatformSpec；
+- Gate-L 未过只写设计/契约，不写实现；与其它三个驱动库/UI/Pure 仓库边界不混。
+
+## 当前状态
+
+- 仓库初始化（README/AGENTS）；**无实现**；规划/包结构/验收待补（26.8.8 目标）；
+- 四驱动库：core / common / iso / embedded；UI 三仓与驱动无关；Pure 专用驱动归 iso 驱动库。

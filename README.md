@@ -1,2 +1,15 @@
 # Man-driver-iso
-Man 语言 ISO/Pure 系统驱动库（Pure 专用驱动：PCI/ACPI/IOMMU/APIC/block/network/input/framebuffer 等；ISO 模式；Pure 消费）
+
+Man 语言的**ISO/Pure 系统驱动库**：ISO/Pure 系统驱动（含 Pure 专用：PCI/ACPI/IOMMU/APIC/MSI/block/network/input/framebuffer/系统 DMA/IRQ/电源等）。
+
+- 四个驱动库（2026-12-19 用户决定直接拆）：
+  - 核心：`H-ATK/Man-driver-core`（本地 `驱动核心库`）——HAL/驱动框架/寄存器/MMIO/Cap/IRQ/DMA 抽象/测试 harness，无具体硬件；
+  - 通用：`H-ATK/Man-driver-common`（本地 `通用驱动库`）——便携外设驱动，ISO/嵌入式共用；
+  - **ISO/Pure**：`H-ATK/Man-driver-iso`（本地 `iso驱动库`）——含 **Pure 系统专用驱动**；Pure 消费，不再由 Pure 仓库拥有驱动实现；
+  - 嵌入式：`H-ATK/Man-driver-embedded`（本地 `embedded驱动库`）——嵌入式专用驱动；BSP 仍在板级/ISO/嵌入式项目。
+- 本仓库 = **Man-driver-iso**，kind=`driver`，supported_modes=["iso"]，只由**驱动开发（driver）模式**生成/构建/测试。
+- **无 UI**：不依赖任何 UI 库（`Man-ui-application`/`Man-ui-pure-system`/`Man-ui-embedded`）；应用不直接使用驱动；库模式不生成 driver；BSP 不在驱动库。
+- 不用 Rust/TS/WebView 作为产品实现；驱动与核心用 Man；C/asm 只在 BSP/启动/底层边界最小使用。
+- Gate-L **未过**：当前只有 README/AGENTS 与边界，**不写实现**；实现随 Gate-L 驱动原语、GL-08/PlatformSpec、driver 模式与目标/BSP 支持推进。
+- 设计依据：`C:\Users\20823\Desktop\Man编辑器设计文档\26-项目中心与五种开发模式.md`（26.4.4/26.8.2/26.8.8）、22 章 ED-49/ED-51、`Pure系统设计文档`（驱动宿主/系统边界）、`Man语言设计文档`（驱动原语/PlatformSpec）。
+- 本机：GitHub `H-ATK/Man-driver-iso`，SSH 别名 `gh-man-driver-iso`，本地 `C:\Users\20823\Desktop\iso驱动库`；开工读 `AGENTS.md`。
