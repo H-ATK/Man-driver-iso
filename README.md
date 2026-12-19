@@ -11,5 +11,6 @@ Man 语言的**ISO/Pure 系统驱动库**：ISO/Pure 系统驱动（含 Pure 专
 - **无 UI**：不依赖任何 UI 库（`Man-ui-application`/`Man-ui-pure-system`/`Man-ui-embedded`）；应用不直接使用驱动；库模式不生成 driver；BSP 不在驱动库。
 - 不用 Rust/TS/WebView 作为产品实现；驱动与核心用 Man；C/asm 只在 BSP/启动/底层边界最小使用。
 - Gate-L **未过**：当前只有 README/AGENTS 与边界，**不写实现**；实现随 Gate-L 驱动原语、GL-08/PlatformSpec、driver 模式与目标/BSP 支持推进。
+- 详细规划：`C:\Users\20823\Desktop\驱动库-开发规划清单.md`（四仓包结构/接口/测试/阶段验收；镜像 `workspace/design/driver/`）。
 - 设计依据：`C:\Users\20823\Desktop\Man编辑器设计文档\26-项目中心与五种开发模式.md`（26.4.4/26.8.2/26.8.8）、22 章 ED-49/ED-51、`Pure系统设计文档`（驱动宿主/系统边界）、`Man语言设计文档`（驱动原语/PlatformSpec）。
 - 本机：GitHub `H-ATK/Man-driver-iso`，SSH 别名 `gh-man-driver-iso`，本地 `C:\Users\20823\Desktop\iso驱动库`；开工读 `AGENTS.md`。
