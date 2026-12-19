@@ -1,6 +1,8 @@
 # AGENTS.md — Man-driver-iso（ISO 驱动库 AI）
 
 > 你在这个目录里只写 **Man-driver-iso 源码**：`C:\Users\20823\Desktop\iso驱动库`（GitHub `H-ATK/Man-driver-iso`，SSH 别名 `gh-man-driver-iso`）。
+> 启动必需驱动清单：`docs/boot-required-drivers-spec.md`（先读；B0/B1）。
+> Pure 宿主对接边界：`docs/pure-driver-host-boundary.md`（先读；职责矩阵；DriverOps 以 Pure 02 为源）。
 > 详细规划：`C:\Users\20823\Desktop\驱动库-开发规划清单.md`（先读；四仓职责/接口/测试/验收）。
 > 设计依据：`C:\Users\20823\Desktop\Man编辑器设计文档\26-项目中心与五种开发模式.md`（26.4.4/26.8.2/26.8.8）、22 章 ED-49/ED-51、`Pure系统设计文档`；先读本仓库 `README.md`。
 > **范围（2026-12-19 用户决定：驱动库直接拆四个）**：`Man-driver-core`（核心/HAL）、`Man-driver-common`（便携外设）、`Man-driver-iso`（ISO/Pure 系统驱动，含 Pure 专用）、`Man-driver-embedded`（嵌入式专用）。四仓独立 semver、不复制源码、不互相混放。
