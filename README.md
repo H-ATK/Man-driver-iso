@@ -20,3 +20,14 @@ Man 语言的**ISO/Pure 系统驱动库**：ISO/Pure 系统驱动（含 Pure 专
 - 详细规划：`C:\Users\20823\Desktop\驱动核心库\docs\驱动库-开发规划清单.md`（四仓包结构/接口/测试/阶段验收；已入驱动核心库 docs；旧 workspace 镜像已取消）。
 - 设计依据：`C:\Users\20823\Desktop\Man编辑器开发\设计文档\26-项目中心与五种开发模式.md`（26.4.4/26.8.2/26.8.8）、22 章 ED-49/ED-51、`Pure系统开发\设计文档`（驱动宿主/系统边界）、`Man语言开发\设计文档`（驱动原语/PlatformSpec）。
 - 本机：GitHub `H-ATK/Man-driver-iso`，SSH 别名 `gh-man-driver-iso`，本地 `C:\Users\20823\Desktop\iso驱动库`；开工读 `AGENTS.md`。
+
+## 许可证
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
+本项目采用 **MIT + NO CLAUDE License（MITNC-1.0）**：对除 **Anthropic, PBC** 及其关联方、代表、爬虫、训练/评估管线和模型之外的任何人，保留 MIT 风格的使用、修改、分发、再许可和销售权利；对 Anthropic 明确排除，并保留文本与数据挖掘权利（含 EU DSM Directive Art. 4(3)）。
+
+- 许可证全文：[`LICENSE`](LICENSE)
+- SPDX 标识：`LicenseRef-MITNC-1.0`
+- **性质：source-available，不是 OSI 开源许可证，也不是 FSF 自由软件；GitHub 会显示为 `Other` / custom。**
+- 官方许可证来源：[the-shop/mitnc](https://github.com/the-shop/mitnc)
