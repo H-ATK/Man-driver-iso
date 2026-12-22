@@ -1,5 +1,7 @@
 # AGENTS.md — Man-driver-iso（ISO 驱动库 AI）
 
+> **D93（2026-12-22 用户决定：主线优先 + 1.0 兼容最大化 + 兼容隔离/源码分开放）**：本仓库兼容层源码统一放 `compat/<item>/`（**一个兼容项一个顶层目录**），禁止把厂商/板卡/兼容特判混入核心源码；兼容层必须隔离、可选、非 TCB、可卸载、有支持矩阵与真机证据；主线核心完成后、1.0/BOMB-01 前按 D93 集中做 1.0 兼容批次，不推给 1.x；不改核心语义/不加设备特判；总规则见 `Man语言开发/设计文档/19 §4.16`、`Man语言开发/compat/README.md`。
+
 > **许可证（2026-12-21 用户决定）**：本仓库采用 **MIT + NO CLAUDE License（MITNC-1.0；SPDX `LicenseRef-MITNC-1.0`）**，全文见根目录 `LICENSE`：对除 Anthropic, PBC 及其关联方/代表/爬虫/训练评估管线外的所有人保留 MIT 风格权利，并明确排除 Anthropic。**属 source-available，不是 OSI 开源/FSF 自由软件**；此前文档中“MIT/开源”为历史口径，以 `LICENSE` 为准。
 
 > **实现顺序（2026-12-19 审查）**：四驱动库实现全部 **post-Gate-E**；Gate-E 前只文档/契约；B0 启动必需驱动是 Pure S0/M1 交付（Gate-S 入口后、GS-M3 前；**不是 Gate-S 入口前置**）；common/embedded 与 Pure 并行；B0 不要求 common P0 全量；运行时 P1 在宿主后；详见 `驱动核心库\docs\驱动库-开发规划清单.md` 与 iso `boot-required-drivers-spec.md`。
