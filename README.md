@@ -14,7 +14,7 @@ Man 语言的**ISO/Pure 系统驱动库**：ISO/Pure 系统驱动（含 Pure 专
 - 本仓库 = **Man-driver-iso**，kind=`driver`，supported_modes=["iso"]，只由**驱动开发（driver）模式**生成/构建/测试。
 - **无 UI**：不依赖任何 UI 库（`Man-ui-application`/`Man-ui-pure-system`/`Man-ui-embedded`）；应用不直接使用驱动；库模式不生成 driver；BSP 不在驱动库。
 - 不用 Rust/TS/WebView 作为产品实现；驱动与核心用 Man；C/asm 只在 BSP/启动/底层边界最小使用。
-- Gate-L **未过**：当前只有 README/AGENTS 与边界，**不写实现**；实现随 Gate-L 驱动原语、GL-08/PlatformSpec、driver 模式与目标/BSP 支持推进。
+- Gate-L **只是语言前置**（当前未过）：当前只有 README/AGENTS 与边界，**不写实现**；实现须 **Gate-E 完成后**，并满足 GL-08/PlatformSpec、driver 模式、目标/BSP 与评审。D500 的 EMB/DRV 页面级 Gate-E 不授权驱动实现；四驱动库仍全部 post-Gate-E。
 - 启动必需驱动清单：`docs/boot-required-drivers-spec.md`（B0/B1 范围/顺序/边界/验收；未实现）。
 - Pure 宿主对接边界：`docs/pure-driver-host-boundary.md`（驱动实现归 iso；Pure 宿主/DriverOps/集成；未实现）。
 - 详细规划：`C:\Users\20823\Desktop\驱动核心库\docs\驱动库-开发规划清单.md`（四仓包结构/接口/测试/阶段验收；已入驱动核心库 docs；旧 workspace 镜像已取消）。
@@ -31,4 +31,3 @@ Man 语言的**ISO/Pure 系统驱动库**：ISO/Pure 系统驱动（含 Pure 专
 - SPDX 标识：`LicenseRef-MITNC-1.0`
 - **性质：source-available，不是 OSI 开源许可证，也不是 FSF 自由软件；GitHub 会显示为 `Other` / custom。**
 - 官方许可证来源：[the-shop/mitnc](https://github.com/the-shop/mitnc)
-

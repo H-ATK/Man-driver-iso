@@ -40,10 +40,11 @@
 
 ### P1/P2（不是 boot-required，主机启动后/后续）
 
-- **P1**：IOMMU、block、input、framebuffer/display、network、系统 DMA/IRQ/电源/热插拔；
+- **P1**：IOMMU、block、input、framebuffer/display、network（含 Ethernet/NIC，D194/D196）、系统 DMA/IRQ/电源/热插拔；
 - **P2**：USB、audio、RTC；
-- **P3**：WiFi/GPU/camera 不承诺；
+- **P3**：GPU/camera 等不承诺；**WiFi/蓝牙不在“不承诺”项**：按 D194/D196 纳入 1.0 有限 HCL（Ethernet 先、WiFi/蓝牙后；服务/栈 P4，非 boot-required；不承诺所有芯片）；
 - 这些由 `Man-driver-iso` 的对应驱动包提供，经 Pure 驱动宿主加载/绑定；不阻塞 B0/B1 的最早启动；若某目标必须，按目标单独登记为 B1 扩展，不改通用清单。
+- **D194/D196 注记**：WiFi/蓝牙与 Ethernet 的有限 HCL 属 1.0 日常 Must，不改变 B0/B1 启动必需范围（B0/B1 不含 WiFi/蓝牙）；驱动/服务/芯片/固件/许可/监管/真机验收按 Pure 26/27 与路线评审，非 boot-required、不承诺所有芯片。
 
 ## 3. 启动顺序与依赖（目标）
 
@@ -98,7 +99,7 @@ BSP/arch/boot（CPU/内存/页表/入口；不由驱动库实现）
 - **Pure 集成测试**（后续）：宿主加载/绑定/B0 内置驱动交接/失败隔离；ISO 镜像启动测试；不能由 iso mock 代替；
 - **负例**：初始化失败/缺能力/无中断/超时/设备不存在/不支持平台；不静默/不伪造； 
 - **证据**：版本/命令/QEMU 日志/串口输出/启动耗时/资源；不写死数字；无证据不宣称可启动/可用；
-- **测试纪律**：QEMU 超时回收、清理自己进程/孤儿；不按名全局杀；不把 QEMU/驱动测试托管给外部；Gate-L 前不写实现。
+- **测试纪律**：QEMU 超时回收、清理自己进程/孤儿；不按名全局杀；不把 QEMU/驱动测试托管给外部；**Gate-E 前不写实现**（Gate-L 只是语言前置）。
 
 ## 7. 阶段与验收（不写工期）
 

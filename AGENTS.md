@@ -1,4 +1,4 @@
-﻿# AGENTS.md — Man-driver-iso（ISO/Pure 系统驱动）
+# AGENTS.md — Man-driver-iso（ISO/Pure 系统驱动）
 
 > ⏸️ **2026-12-23 16:50 HOLD（用户）：先整理所有计划清单与给 AI 的文档，各 AI 先只读核对清单；清单未改完，先不要开始干活。** 本仓本轮只读核对，不实现/不提交/不抢锁；等 Man 主仓 `HOLD.md`/`规划清单/Man计划总览-2026-12-23.md` 与 Lead 通知；服务器线已删（D108）、聚焦嵌入式+独立生态（D109）、Xtensa Tier3 规划；Gate-L NOT PASSED、1.0 未完成、无发布、P0 不 waiver、L2。
 
@@ -10,15 +10,14 @@
 
 ## 本仓职责
 - ISO/Pure 系统驱动（PCI/ACPI/IOMMU/APIC/MSI/block/network/input/framebuffer/系统 DMA/IRQ/电源等，含 Pure 专用）；四驱动库之一。
-- **阶段**：**post-Gate-E**；Gate-E 前只文档/契约，不写实现；当前只有 README/规划。
+- **阶段**：**post-Gate-E**；Gate-E 前只文档/契约，不写实现；当前只有 README/规划。D500 的 EMB/DRV 页面级 Gate-E 不授权本仓实现；D501 通用内核仅方向注记，不改本计划、不写实现。
 
 ## 硬规则
 1. `kind=driver`，`supported_modes` 仅 iso（含 Pure 专用）；只由 driver 模式开发/构建/测试；无 UI；仅用声明过的 Pure 系统接口。
 2. 四仓：core（依赖）、common、iso（本仓）、embedded；不复制/不混放；BSP 不进库；Pure 仓库不再拥有驱动实现。B0 启动必需驱动是 Pure S0/M1 交付、非 Gate-S 入口前置。
 3. 安全：Volatile/Mmio/Cap/unsafe 审计/IRQ/DMA 所有权；不隐式分配/阻塞/线程；驱动宿主/DriverOps 以 Pure 02 为源；不写 Pure 内核/服务。
 4. 发布：D98 `.manpkg`（driver；静态链接 ISO/Pure；不是 `.so`/文件夹；Releases/registry）；D99 全量验证（含 Pure 接口/符号边界）；当前无实现/包。
-5. 规格：`docs/boot-required-drivers-spec.md`、`docs/pure-driver-host-boundary.md`、`docs/驱动库-开发规划清单.md`；GitHub `H-ATK/Man-driver-iso`；只写本仓。
+5. 规格：`docs/boot-required-drivers-spec.md`、`docs/pure-driver-host-boundary.md`（本仓）、`C:\Users\20823\Desktop\驱动核心库\docs\驱动库-开发规划清单.md`（四仓总规划）；GitHub `H-ATK/Man-driver-iso`；只写本仓。
 
 ## 开工前
 - 读 `Man语言开发/AGENTS.md`、`HANDOFF.md`、本仓 README/规划；确认当前阶段与边界；只写本仓。
-
