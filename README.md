@@ -31,6 +31,6 @@ Man 语言的**ISO/Pure 系统驱动库**：ISO/Pure 系统驱动（含 Pure 专
 
 - 许可证全文：[`LICENSE`](LICENSE)
 - SPDX 标识：`LicenseRef-MITNC-1.0`
-- **D503（2027-01-01）**：本仓属非 Pure，MITNC-1.0 **可商用+公开源码**；反 Anthropic/Claude；**source-available，非 OSI/FSF，不对外称 OSI 开源**；当前不改 LICENSE。Pure 最后阶段且当前搁置（恢复时源码公开禁商用、单独许可待定）；Man-App 暂搁置、许可待定。
+- **D503/D505（2027-01-01）**：本仓属非 Pure，MITNC-1.0 **可商用+公开源码**；反 Anthropic/Claude；**source-available，非 OSI/FSF，不对外称 OSI 开源**；当前不改 LICENSE。**Man-App 暂搁置、许可 MITNC-1.0**（与 Pure 结合遵守 Pure 非商用；待 Pure 恢复时/后恢复）；Pure 最后阶段且当前搁置，恢复时计划 **PolyForm Noncommercial 1.0.0 + 反 Anthropic/Claude 附加条款**单独许可（当前 LICENSE 仍 MITNC、不改、非 OSI；系统 UI 仓同）。
 - **性质：source-available，不是 OSI 开源许可证，也不是 FSF 自由软件；GitHub 会显示为 `Other` / custom。**
 - 官方许可证来源：[the-shop/mitnc](https://github.com/the-shop/mitnc)

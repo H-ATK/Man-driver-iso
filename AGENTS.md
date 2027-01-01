@@ -10,7 +10,7 @@
 
 ## 本仓职责
 - ISO/Pure 系统驱动（PCI/ACPI/IOMMU/APIC/MSI/block/network/input/framebuffer/系统 DMA/IRQ/电源等，含 Pure 专用）；四驱动库之一。
-- **阶段**：**post-Gate-E**；Gate-E 前只文档/契约，不写实现；当前只有 README/规划。D500 的 EMB/DRV 页面级 Gate-E 不授权本仓实现。**D501/D503 已批准方向**：四驱动库后、Pure 前写嵌入式通用内核；内核 MITNC-1.0 可商用/公开源码（非 OSI）；K0–K3；Pure 最后阶段且当前搁置；Man-App 暂搁置；BOMB-01 在 Pure 后；不写实现。
+- **阶段**：**post-Gate-E**；Gate-E 前只文档/契约，不写实现；当前只有 README/规划。D500 的 EMB/DRV 页面级 Gate-E 不授权本仓实现。**D505（D501/D503 内核定稿）**：四驱动库后、Pure 前；**Man 嵌入式通用内核（Man Embedded Kernel）**，计划仓 `Man-embedded-kernel`（K0 才建，不早于四驱动库；当前不建仓/不写实现）；K0–K3 里程碑（非 Gate）；K1=QEMU riscv32 virt + STM32F407G-DISC1，K2=ESP32-C6-DevKitC-1，Xtensa Tier3 后置；K1 后公开源码/示例，二进制/Release 不发布；内核 MITNC-1.0 可商用+公开源码；Pure 最后阶段且当前搁置；**Man-App 暂搁置、MITNC-1.0**（与 Pure 结合遵守非商用）；BOMB-01 在 Pure 后；不写实现。
 
 ## 硬规则
 1. `kind=driver`，`supported_modes` 仅 iso（含 Pure 专用）；只由 driver 模式开发/构建/测试；无 UI；仅用声明过的 Pure 系统接口。

@@ -3,7 +3,7 @@
 > 仓库：`Man-driver-iso`（本地 `iso驱动库`）；相关：`Pure系统开发`（驱动宿主/DriverOps/系统集成）
 > 状态：**设计草案，未实现、未冻结 ABI**；2026-12-19。Gate-L/Gate-E 未过，按 D72 **不写代码**；**实现全部 post-Gate-E**。
 >
-> **2027-01-01 D503（用户批准；文档级）**：路线 **语言→编辑器→四驱动库→嵌入式通用内核→Pure（最后阶段、当前搁置）**；Pure 的 B0/DriverOps 宿主接入随 Pure 恢复，不写实现；本仓属非 Pure：MITNC-1.0 可商用+公开源码（非 OSI）；LICENSE 不改。
+> **2027-01-01 D503/D505（用户批准；文档级）**：路线 **语言→编辑器→四驱动库→嵌入式通用内核（Man Embedded Kernel）→Pure（最后阶段、当前搁置）**；**Man-App 暂搁置、许可 MITNC-1.0**（与 Pure 结合遵守 Pure 非商用）；Pure 的 B0/DriverOps 宿主接入随 Pure 恢复，不写实现；Pure 恢复时计划 PolyForm Noncommercial 1.0.0 + 反 Anthropic/Claude 附加条款单独许可（当前 LICENSE 仍 MITNC、不改、非 OSI）；本仓属非 Pure：MITNC-1.0 可商用+公开源码（非 OSI）；LICENSE 不改。
 > 依据：`Pure系统开发\设计文档/02-驱动模型与ABI.md`、`03-构建、镜像与调试链.md`、`系统设计路径.md`、`驱动核心库/docs/driver-core-contract.md`、`docs/boot-required-drivers-spec.md`、`C:\Users\20823\Desktop\驱动核心库\docs\驱动库-开发规划清单.md`、ED-51、D57/D58。
 > 本文件只定 **谁负责什么、通过什么边界协作**；不定义 DriverOps 字段/布局（以 Pure 02/后续 ABI 为源）、不写实现；**Pure 专用驱动已经在 iso 驱动库，Pure 仓库不再拥有驱动实现**。
 

@@ -6,7 +6,7 @@
 > 本文件只定 **启动必需驱动的范围/阶段/边界/验收**；不写实现、不锁定具体寄存器/ABI；x86_64/QEMU 优先，ARM/其他目标后置（D58）。
 > **顺序（2026-12-19 审查）**：**Gate-E 前不写 Pure/ISO B0 实现**；Gate-E 后、Gate-S 入口 E1–E7 之后，**B0 与 Pure 引导链同属 Pure S0/M1 交付**，在 **GS-M3 宿主/DriverOps 之前**完成；**B0 是 S0/M1/Gate-S 退出前提，不是 Gate-S 入口前置**（避免循环）；**B0 不需 common P0 全量（core/mock + BSP/镜像必要）**；B1 在 B0 后；运行时 P1 在宿主后。
 >
-> **2027-01-01 D503（用户批准；文档级）**：路线 **语言→编辑器→四驱动库→嵌入式通用内核→Pure（最后阶段、当前搁置）**；Man-App 暂搁置；BOMB-01 在 Pure 后；不新增 Gate。**Pure 最后且当前搁置；B0/Pure 宿主接入随 Pure 恢复，不写实现。** 本仓属非 Pure：MITNC-1.0 可商用+公开源码（反 Anthropic/Claude；source-available，非 OSI）；LICENSE 不改。
+> **2027-01-01 D503/D505（用户批准；文档级）**：路线 **语言→编辑器→四驱动库→嵌入式通用内核（Man Embedded Kernel）→Pure（最后阶段、当前搁置）**；**Man-App 暂搁置、许可 MITNC-1.0**（与 Pure 结合遵守 Pure 非商用）；BOMB-01 在 Pure 后；不新增 Gate。**Pure 最后且当前搁置；B0/Pure 宿主接入随 Pure 恢复，不写实现；Pure 恢复时计划 PolyForm Noncommercial 1.0.0 + 反 Anthropic/Claude 附加条款单独许可（当前 LICENSE 仍 MITNC、不改、非 OSI）。** 本仓属非 Pure：MITNC-1.0 可商用+公开源码（反 Anthropic/Claude；source-available，非 OSI）；LICENSE 不改。
 
 ## 1. 定义
 
