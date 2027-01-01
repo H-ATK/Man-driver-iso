@@ -5,6 +5,8 @@
 > 依据：`C:\Users\20823\Desktop\驱动核心库\docs\驱动库-开发规划清单.md`、`驱动核心库/docs/driver-core-contract.md`、`Pure系统开发\设计文档/02-驱动模型与ABI.md`、`03-构建、镜像与调试链.md`、`系统设计路径.md`、D57/D58、ED-51、编辑器 26.8.8。
 > 本文件只定 **启动必需驱动的范围/阶段/边界/验收**；不写实现、不锁定具体寄存器/ABI；x86_64/QEMU 优先，ARM/其他目标后置（D58）。
 > **顺序（2026-12-19 审查）**：**Gate-E 前不写 Pure/ISO B0 实现**；Gate-E 后、Gate-S 入口 E1–E7 之后，**B0 与 Pure 引导链同属 Pure S0/M1 交付**，在 **GS-M3 宿主/DriverOps 之前**完成；**B0 是 S0/M1/Gate-S 退出前提，不是 Gate-S 入口前置**（避免循环）；**B0 不需 common P0 全量（core/mock + BSP/镜像必要）**；B1 在 B0 后；运行时 P1 在宿主后。
+>
+> **2027-01-01 D503（用户批准；文档级）**：路线 **语言→编辑器→四驱动库→嵌入式通用内核→Pure（最后阶段、当前搁置）**；Man-App 暂搁置；BOMB-01 在 Pure 后；不新增 Gate。**Pure 最后且当前搁置；B0/Pure 宿主接入随 Pure 恢复，不写实现。** 本仓属非 Pure：MITNC-1.0 可商用+公开源码（反 Anthropic/Claude；source-available，非 OSI）；LICENSE 不改。
 
 ## 1. 定义
 
@@ -106,7 +108,7 @@ BSP/arch/boot（CPU/内存/页表/入口；不由驱动库实现）
 | 阶段 | 交付 | 门/依赖 |
 |---|---|---|
 | **B0 规格**（现在） | 本清单 + Pure 宿主边界；驱动接口/启动顺序/测试计划 | 仅文档；**Gate-L/Gate-E 未过不写实现** |
-| **B0 最小实现** | 早期 console + timer + 中断控制器（x86_64/QEMU）；mock/QEMU 证据 | **Gate-E 后**；**Pure S0/M1 交付**（Gate-S 入口后、GS-M3 前）；core/mock + GL-08 + driver 模式；镜像/BSP 入口；**不是 Gate-S 入口前置** |
+| **B0 最小实现** | 早期 console + timer + 中断控制器（x86_64/QEMU）；mock/QEMU 证据 | **Pure 最后阶段**（Gate-E/四驱动/内核之后；Gate-S 入口后、GS-M3 前；当前搁置）；**Pure S0/M1 交付**；core/mock + GL-08 + driver 模式；镜像/BSP 入口；**不是 Gate-S 入口前置** |
 | **B1 按平台** | ACPI/PCI/目标必需设备（范围评审后；QEMU/目标） | **B0 后**；范围确认；Pure 宿主/引导链配合 |
 | **Pure 宿主集成** | DriverOps/加载/交接/失败隔离；运行时驱动加载 | **Gate-S/GS-M3**（B0 后）；Pure 驱动宿主/ABI；P1 运行时在宿主后；Pure 测试 |
 | **P1/P2** | IOMMU/block/input/framebuffer/network/USB/audio/RTC | 按 Pure/P1–P2；不是 boot-required 默认 |

@@ -1,6 +1,8 @@
 # Man-driver-iso
 
-> **实现顺序（2026-12-19 审查）**：四驱动库实现全部 **post-Gate-E**；Gate-E 前只文档/契约；B0 启动必需驱动是 Pure S0/M1 交付（Gate-S 入口后、GS-M3 前；**不是 Gate-S 入口前置**）；common/embedded 与 Pure 并行；B0 不要求 common P0 全量；运行时 P1 在宿主后；详见 `驱动核心库\docs\驱动库-开发规划清单.md` 与 iso `boot-required-drivers-spec.md`。
+> **实现顺序（2026-12-19 审查；D503 校准）**：四驱动库实现全部 **post-Gate-E**；Gate-E 前只文档/契约；四驱动库后接**嵌入式通用内核**，**Pure 为最后阶段且当前搁置**；B0 属 Pure S0/M1（随 Pure 恢复；**不是 Gate-S 入口前置**）；B0 不要求 common P0 全量；运行时 P1 在 Pure 宿主恢复后；详见 `驱动核心库\docs\驱动库-开发规划清单.md` 与 iso `boot-required-drivers-spec.md`。
+>
+> **2027-01-01 D503（用户批准；文档级）**：路线 **语言→编辑器→四驱动库→嵌入式通用内核→Pure（最后阶段、当前搁置）**；Man-App 暂搁置；BOMB-01 在 Pure 后；不新增 Gate。本仓属**非 Pure**：MITNC-1.0 **可商用+公开源码**（排除 Anthropic/Claude；source-available，非 OSI；不称 OSI 开源）；LICENSE 不改；不写实现。
 
 > **📢 2026-12-19 规划清单已入项目仓**：四仓总规划在 `驱动核心库\docs\驱动库-开发规划清单.md`；启动必需/Pure 宿主边界在 `docs\`；旧 Desktop 根路径、`workspace/design/driver` 镜像已失效。完整迁移表见 `Man语言开发\AGENTS.md` 顶部公告。
 
@@ -29,5 +31,6 @@ Man 语言的**ISO/Pure 系统驱动库**：ISO/Pure 系统驱动（含 Pure 专
 
 - 许可证全文：[`LICENSE`](LICENSE)
 - SPDX 标识：`LicenseRef-MITNC-1.0`
+- **D503（2027-01-01）**：本仓属非 Pure，MITNC-1.0 **可商用+公开源码**；反 Anthropic/Claude；**source-available，非 OSI/FSF，不对外称 OSI 开源**；当前不改 LICENSE。Pure 最后阶段且当前搁置（恢复时源码公开禁商用、单独许可待定）；Man-App 暂搁置、许可待定。
 - **性质：source-available，不是 OSI 开源许可证，也不是 FSF 自由软件；GitHub 会显示为 `Other` / custom。**
 - 官方许可证来源：[the-shop/mitnc](https://github.com/the-shop/mitnc)
